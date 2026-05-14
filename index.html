@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support — What's the Vibe?</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #1a1a2e;
+      color: #ffffff;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      background-color: #16213e;
+      border-bottom: 2px solid #e94560;
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #e94560;
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: #ff8c00;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #aaaaaa;
+      text-decoration: none;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 80px 20px 60px;
+      background: linear-gradient(180deg, #16213e 0%, #1a1a2e 100%);
+    }
+
+    .hero-icon {
+      font-size: 64px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      font-weight: bold;
+      color: #e94560;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #aaaaaa;
+      font-style: italic;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* MAIN CONTENT */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    /* SECTION HEADERS */
+    .section-title {
+      font-size: 28px;
+      font-weight: bold;
+      color: #e94560;
+      margin-bottom: 24px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #333355;
+    }
+
+    .section {
+      margin-bottom: 60px;
+    }
+
+    /* HOW TO PLAY STEPS */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      background: #16213e;
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid #333355;
+    }
+
+    .step-number {
+      font-size: 28px;
+      font-weight: bold;
+      color: #e94560;
+      min-width: 36px;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .step-content h3 {
+      font-size: 17px;
+      font-weight: bold;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .step-content p {
+      font-size: 15px;
+      color: #aaaaaa;
+    }
+
+    /* FAQ */
+    .faq {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: #16213e;
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid #333355;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .faq-item:hover {
+      border-color: #e94560;
+    }
+
+    .faq-item.open {
+      border-color: #e94560;
+    }
+
+    .faq-question {
+      font-size: 16px;
+      font-weight: bold;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-arrow {
+      color: #e94560;
+      font-size: 18px;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-arrow {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      font-size: 15px;
+      color: #aaaaaa;
+      margin-top: 12px;
+      display: none;
+      line-height: 1.7;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    /* EXAMPLE BOX */
+    .example-box {
+      background: #16213e;
+      border-radius: 16px;
+      padding: 28px;
+      border: 2px solid #e94560;
+      margin-top: 8px;
+    }
+
+    .example-box h3 {
+      font-size: 18px;
+      font-weight: bold;
+      color: #e94560;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .example-box p {
+      font-size: 15px;
+      color: #aaaaaa;
+      text-align: center;
+      font-style: italic;
+      line-height: 1.8;
+    }
+
+    /* CONTACT */
+    .contact-box {
+      background: #16213e;
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      border: 1px solid #333355;
+    }
+
+    .contact-box h3 {
+      font-size: 22px;
+      font-weight: bold;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .contact-box p {
+      font-size: 15px;
+      color: #aaaaaa;
+      margin-bottom: 24px;
+    }
+
+    .contact-button {
+      display: inline-block;
+      background-color: #e94560;
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: bold;
+      padding: 14px 40px;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .contact-button:hover {
+      opacity: 0.85;
+    }
+
+    /* MODES GRID */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .mode-card {
+      background: #16213e;
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid #333355;
+      text-align: center;
+    }
+
+    .mode-icon {
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .mode-card h3 {
+      font-size: 17px;
+      font-weight: bold;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .mode-card p {
+      font-size: 14px;
+      color: #aaaaaa;
+    }
+
+    /* SCORING TABLE */
+    .score-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .score-table th {
+      background: #e94560;
+      color: #ffffff;
+      font-size: 15px;
+      padding: 14px 20px;
+      text-align: left;
+    }
+
+    .score-table td {
+      background: #16213e;
+      color: #aaaaaa;
+      font-size: 15px;
+      padding: 12px 20px;
+      border-bottom: 1px solid #333355;
+    }
+
+    .score-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .score-label {
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid #333355;
+      color: #555577;
+      font-size: 13px;
+    }
+
+    footer a {
+      color: #e94560;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .hero h1 { font-size: 30px; }
+      .hero { padding: 50px 20px 40px; }
+      .container { padding: 40px 16px; }
+      .contact-box { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">What's the <span>Vibe?</span></a>
+    <ul class="nav-links">
+      <li><a href="#how-to-play">How to Play</a></li>
+      <li><a href="#modes">Game Modes</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-icon">❓</div>
+    <h1>Support</h1>
+    <p>Everything you need to know about What's the Vibe?</p>
+  </div>
+
+  <div class="container">
+
+    <!-- HOW TO PLAY -->
+    <div class="section" id="how-to-play">
+      <div class="section-title">How to Play</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Pick a Guesser</h3>
+            <p>One person is the Guesser. Everyone else will secretly share a number between 1 and 10 — the Vibe. The Guesser looks away while the number is revealed!</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>Reveal the Vibe</h3>
+            <p>Pass the phone to everyone except the Guesser. Tap "Reveal the Vibe" to show the secret number. A 10 is the best possible thing in a category — a 1 is the worst.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>Give Categories</h3>
+            <p>Pass the phone to the Guesser. They give each person a category — like "vacation destinations" or "desserts." Everyone answers with something they'd rate that number. Need ideas? The app provides hundreds of category prompts!</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h3>Make your Guess</h3>
+            <p>Based on everyone's answers, the Guesser tries to feel out the Vibe. They pick a number and confirm their guess!</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">5</div>
+          <div class="step-content">
+            <h3>Find out the Vibe!</h3>
+            <p>The big reveal! See how well the Guesser read the room. The closer their guess, the more points they earn. Then pass it to the next person!</p>
+          </div>
+        </div>
+      </div>
+
+      <br/>
+
+      <div class="example-box">
+        <h3>Example Round</h3>
+        <p>
+          The Vibe is 8. The Guesser asks "desserts" — someone says cheesecake.
+          They ask "vacation spots" — someone says Hawaii.
+          They ask "Friday night activities" — someone says rooftop bar.
+          The Guesser thinks... these all sound pretty great... maybe an 8 or 9?
+          They guess 8. <strong style="color:#00ff88">Perfect Read!</strong>
+        </p>
+      </div>
+    </div>
+
+    <!-- GAME MODES -->
+    <div class="section" id="modes">
+      <div class="section-title">Game Modes</div>
+      <div class="modes-grid">
+        <div class="mode-card">
+          <div class="mode-icon">🎯</div>
+          <h3>Quick Play</h3>
+          <p>Jump straight in with no setup. Just pass and play — no names, no scores, just vibes.</p>
+        </div>
+        <div class="mode-card">
+          <div class="mode-icon">👤</div>
+          <h3>Player Mode</h3>
+          <p>Enter everyone's names. The app rotates the Guesser automatically and tracks scores across rounds.</p>
+        </div>
+        <div class="mode-card">
+          <div class="mode-icon">🏆</div>
+          <h3>Team Mode</h3>
+          <p>Split into teams of 2–7. Compete across rounds with a live leaderboard after each rotation.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCORING -->
+    <div class="section" id="scoring">
+      <div class="section-title">Scoring System</div>
+      <p style="color:#aaaaaa; margin-bottom:20px; font-size:15px;">Points are awarded based on how close the Guesser's guess is to the actual Vibe. The closer the guess, the more points!</p>
+      <table class="score-table">
+        <thead>
+          <tr>
+            <th>Difference from actual number</th>
+            <th>Points earned</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="score-label">Exactly right (off by 0)</td>
+            <td class="score-label" style="color:#00ff88">5 points</td>
+            <td>🎯 Perfect Read!</td>
+          </tr>
+          <tr>
+            <td>Off by 1</td>
+            <td style="color:#00cc66">4 points</td>
+            <td>So Close!</td>
+          </tr>
+          <tr>
+            <td>Off by 2</td>
+            <td style="color:#ffcc00">3 points</td>
+            <td>Pretty Good!</td>
+          </tr>
+          <tr>
+            <td>Off by 3</td>
+            <td style="color:#ff9900">2 points</td>
+            <td>Not Bad!</td>
+          </tr>
+          <tr>
+            <td>Off by 4</td>
+            <td style="color:#ff6600">1 point</td>
+            <td>Totally Off!</td>
+          </tr>
+          <tr>
+            <td>Off by 5 or more</td>
+            <td style="color:#e94560">0 points</td>
+            <td>Totally Off!</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- FAQ -->
+    <div class="section" id="faq">
+      <div class="section-title">Frequently Asked Questions</div>
+      <div class="faq">
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            How many people can play?
+            <span class="faq-arrow">▾</span>
+          </div>
+          <div class="faq-answer">
+            What's the Vibe? works best with 3 or more players, but technically works with 2. Player Mode supports up to 15 players. Team Mode supports 2–7 teams with any number of players per team.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            Do I need an internet connection to play?
+            <span class="faq-arrow">▾</span>
+          </div>
+          <div class="faq-answer">
+            Nope! What's the Vibe? works completely offline once downloaded. No WiFi, no cellular data needed. Perfect for road trips, camping, or anywhere with spotty signal.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            Do I need to create an account?
+            <span class="faq-arrow">▾</span>
+          </div>
+          <div class="faq-answer">
+            No account needed! Just download and play. No sign up, no login, no email required.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            What is the "Remove Ads" purchase?
+            <span class="faq-arrow">▾</span>
+          </div>
+          <div class="faq-answer">
+            The free version of What's the Vibe? shows a short skippable ad after each round. For a one-time purchase of $1.99 you can permanently remove all ads. All game features are available for free — the purchase is purely to remove ads.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            How do I restore my "Remove Ads" purchase on a new device?
+            <span class="faq-arrow">▾</span>
+          </div>
+          <div class="faq-answer">
+            Tap "Remove Ads" and then look for a "Restore Purchases" option. As long as you're signed into the same Apple ID that made the original purchase, it will restore for free.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            Can I come up with my own categories instead of using the app's prompts?
+            <span class="faq-arrow">▾</span>
+          </div>
+          <div class="faq-answer">
+            Absolutely! The category prompts in the app are just for inspiration — the Guesser can ask absolutely anything they want. The prompts are there to help when you're stuck, not to limit creativity!
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            What happens if I accidentally close the app mid-game?
+            <span class="faq-arrow">▾</span>
+          </div>
+          <div class="faq-answer">
+            The app saves your game state automatically. When you reopen it, you should see a "Resume Game" option on the home screen to pick up exactly where you left off.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            The app isn't working correctly. What should I do?
+            <span class="faq-arrow">▾</span>
+          </div>
+          <div class="faq-answer">
+            First try force-closing the app and reopening it. If the issue persists, try deleting and reinstalling the app. If you're still having trouble, please reach out using the contact form below and describe what's happening — we'll get it sorted!
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            How is this different from Wavelength?
+            <span class="faq-arrow">▾</span>
+          </div>
+          <div class="faq-answer">
+            Wavelength is a different game where the clue-giver knows the target and gives hints on a spectrum dial. In What's the Vibe?, the Guesser doesn't know the number and has to figure it out by giving categories and reading everyone else's answers. The roles are essentially reversed — and there's no board or dial needed, just a phone!
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="section" id="contact">
+      <div class="section-title">Contact Support</div>
+      <div class="contact-box">
+        <h3>Still need help?</h3>
+        <p>We're happy to help with any questions, issues, or feedback. Reach out and we'll get back to you as soon as possible!</p>
+        <a class="contact-button" href="mailto:[YOUR EMAIL ADDRESS]">Email Support</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Ethan Vallerga — What's the Vibe?</p>
+    <p style="margin-top:8px;">
+      <a href="[YOUR PRIVACY POLICY URL]">Privacy Policy</a>
+    </p>
+  </footer>
+
+  <script>
+    function toggleFaq(item) {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+  </script>
+
+</body>
+</html>
